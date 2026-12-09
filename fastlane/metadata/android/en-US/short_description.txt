@@ -1,1 +1,1 @@
-All in one emulator on Android
+Open-source Android emulator with per-game plugins, based on Lemuroid

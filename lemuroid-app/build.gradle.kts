@@ -10,8 +10,8 @@ plugins {
 
 android {
     defaultConfig {
-        versionCode = 256
-        versionName = "1.17.0-plugins.2"
+        versionCode = 257
+        versionName = "1.17.0-x.3"
         applicationId = "io.github.johnvondrashek.lemuroid.walker"
     }
     flavorDimensions += listOf("opensource", "cores")
@@ -82,11 +82,11 @@ android {
         getByName("release") {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
-            resValue("string", "lemuroid_name", "Lemuroid Plugins")
+            resValue("string", "lemuroid_name", "LemuroidX")
         }
         getByName("debug") {
             versionNameSuffix = "-debug"
-            resValue("string", "lemuroid_name", "Lemuroid Plugins")
+            resValue("string", "lemuroid_name", "LemuroidX")
         }
     }
 

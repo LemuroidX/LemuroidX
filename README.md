@@ -1,8 +1,8 @@
-# Lemuroid Plugins
+# LemuroidX
 
-An independent Android fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid). Long-press a game to find companion apps that work with your exact game file. Install them through Android and decide which ones may read the game or update its save.
+LemuroidX is an independent Android emulator based on [Lemuroid](https://github.com/Swordfish90/Lemuroid). Long-press a game to find companion apps that work with your exact game file. Install them through Android and decide which ones may read the game or update its save.
 
-**[Download Lemuroid Plugins for Android](https://github.com/JohnVonDrashek/Lemuroid/releases/download/plugins-v2/Lemuroid-Plugins-2.apk)** · [All APKs and source](https://github.com/JohnVonDrashek/Lemuroid/releases/tag/plugins-v2) · [Build a plugin](https://github.com/JohnVonDrashek/lemuroid-plugins)
+**LemuroidX** is the new name for Lemuroid Plugins. Install `LemuroidX-3.apk` over the previous preview to keep your saves and installed plugins. The [plugin catalog and developer starter](https://github.com/JohnVonDrashek/lemuroid-plugins) still use the same address.
 
 This is a preview. Export your in-game save before testing it. If you are upgrading an earlier Walker build, finish your current walk first. The package ID is `io.github.johnvondrashek.lemuroid.walker`. The original F-Droid installation keeps its own saves.
 
@@ -10,7 +10,7 @@ This is a preview. Export your in-game save before testing it. If you are upgrad
 
 1. Install the host APK. If Android asks about installing from this source, allow the browser or file manager you used for the download.
 2. Select a directory containing your own games. Long-press a game and tap **Plugins**.
-3. Choose **Install**. If prompted, allow installs from Lemuroid Plugins, go back and confirm the installation. Tap **Done**.
+3. Choose **Install**. If prompted, allow installs from LemuroidX, go back and confirm the installation. Tap **Done**.
 4. Tap **Enable**, review the requested access, then open the plugin. The companion apps launch from the selected game.
 5. Use **Refresh** to check for catalog updates. **Disable** revokes access for this game. The trash icon opens Android's uninstaller for the whole plugin.
 
@@ -31,11 +31,9 @@ This project is independent of the upstream emulator and game publishers. Names 
 
 ## Build from source
 
-Use JDK 17, Android SDK Platform 35 and Android SDK Build Tools 34.0.0. Set ANDROID_HOME to the SDK directory. From a terminal, run
+Use JDK 17, Android SDK Platform 35 and Android SDK Build Tools 34.0.0. Set ANDROID_HOME to the SDK directory. From the extracted source directory, run
 
 ```sh
-git clone --branch plugins-v2 --depth 1 https://github.com/JohnVonDrashek/Lemuroid.git
-cd Lemuroid
 ./gradlew :lemuroid-app:assembleFreeDynamicRelease :walker-plugin:assembleRelease :plugin-starter:assembleRelease :walker-plugin:testDebugUnitTest --no-configuration-cache
 ```
 

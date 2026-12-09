@@ -1,9 +1,11 @@
-Lemuroid Plugins, Gen 1 Walker and Game Details
+LemuroidX, Gen 1 Walker and Game Details
 Independent modifications by John VonDrashek, 9 December 2026.
 
 The emulator is adapted from Lemuroid by Filippo Scognamiglio and the Lemuroid contributors, including code by the Retrograde Project. This fork adds a game-specific plugin browser, signed catalog support, a permission-checked save bridge, the Walker companion and a plugin SDK with an example activity. Original source notices are retained. These programs are distributed under GNU GPL version 3, without warranty. See GPL-3.0.txt. Files offering a choice of later GPL versions retain that option.
 
-Source for this release and build instructions
+The LemuroidX host source and build instructions are in LemuroidX-3-source.zip alongside the APK.
+
+Source for the Gen 1 Walker 1.1 and Game Details 1.1 releases
 https://github.com/JohnVonDrashek/Lemuroid/tree/plugins-v2
 Upstream emulator
 https://github.com/Swordfish90/Lemuroid

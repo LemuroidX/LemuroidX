@@ -176,7 +176,7 @@ internal fun PluginBrowser(game: Game, dismiss: () -> Unit) {
                         Text("Only add a source if you trust its publisher. Verify its signing key separately.", color = quiet)
                         sources.forEach { source ->
                             Column(Modifier.fillMaxWidth().background(panel, shape).padding(18.dp)) {
-                                Text(if (source == Catalog.primary) "Lemuroid Plugins" else Uri.parse(source.url).host.orEmpty(),
+                                Text(if (source == Catalog.primary) context.getString(com.swordfish.lemuroid.R.string.lemuroid_name) else Uri.parse(source.url).host.orEmpty(),
                                     color = mint, fontWeight = FontWeight.SemiBold)
                                 Text(source.url, color = Color.White, fontSize = 13.sp)
                                 Text("SHA-256  " + source.pin.chunked(8).joinToString(" "), color = quiet, fontSize = 12.sp)

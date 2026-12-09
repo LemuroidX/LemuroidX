@@ -1,4 +1,5 @@
-Lemuroid is an open-source emulator based on Libretro. It's designed to work on a wide range of devices, from phones to TVs, and to provide the best user experience on Android. It's completely free and without ads.
+LemuroidX is an independent fork of the open-source Lemuroid emulator for Android. Long-press a game to discover compatible plugins, review their access and install them through Android. Game files are supplied by the player.
+
 
 
 Supported Systems:
