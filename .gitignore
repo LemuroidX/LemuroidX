@@ -17,3 +17,15 @@ project.properties
 .externalNativeBuild
 local.properties
 release.jks
+
+.kotlin/
+*.keystore
+*.jks
+*.p12
+*.pem
+*.apk
+*.idsig
+*.gb
+*.gbc
+*.sav
+*.srm

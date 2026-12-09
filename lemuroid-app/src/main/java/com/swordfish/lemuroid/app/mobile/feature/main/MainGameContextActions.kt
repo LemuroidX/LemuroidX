@@ -26,7 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AppShortcut
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -59,11 +59,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.feature.walker.WalkerDialog
-import com.swordfish.lemuroid.app.mobile.feature.walker.isGen1Title
+import com.swordfish.lemuroid.app.mobile.feature.plugins.PluginBrowser
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGameTexts
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidSmallGameImage
-import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import timber.log.Timber
 
@@ -174,17 +172,13 @@ private fun ContextActionContent(
             },
         )
 
-        val gameBoy = selectedGame.systemId == SystemID.GB.dbname || selectedGame.systemId == SystemID.GBC.dbname
-        val names = listOf(selectedGame.title, selectedGame.fileName, selectedGame.displayName())
-        if (gameBoy && names.any(::isGen1Title)) {
-            var walker by remember(selectedGame.id) { mutableStateOf(false) }
-            ContextActionEntry(
-                label = stringResource(R.string.walker_title),
-                icon = Icons.Default.DirectionsWalk,
-                onClick = { walker = true },
-            )
-            if (walker) WalkerDialog(selectedGame) { walker = false }
-        }
+        var plugins by remember(selectedGame.id) { mutableStateOf(false) }
+        ContextActionEntry(
+            label = stringResource(R.string.plugins_title),
+            icon = Icons.Default.Extension,
+            onClick = { plugins = true },
+        )
+        if (plugins) PluginBrowser(selectedGame) { plugins = false }
 
         if (selectedGame.isFavorite) {
             ContextActionEntry(

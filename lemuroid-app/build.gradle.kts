@@ -10,8 +10,8 @@ plugins {
 
 android {
     defaultConfig {
-        versionCode = 252
-        versionName = "1.17.0" // Always remember to update Cores Tag!
+        versionCode = 256
+        versionName = "1.17.0-plugins.2"
         applicationId = "io.github.johnvondrashek.lemuroid.walker"
     }
     flavorDimensions += listOf("opensource", "cores")
@@ -78,25 +78,15 @@ android {
         }
     }
 
-    signingConfigs {
-        maybeCreate("release").apply {
-            storeFile = file("$rootDir/release.jks")
-            keyAlias = "lemuroid"
-            storePassword = "lemuroid"
-            keyPassword = "lemuroid"
-        }
-    }
-
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = true
-            signingConfig = signingConfigs["release"]
+            isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
-            resValue("string", "lemuroid_name", "Lemuroid Walker")
+            resValue("string", "lemuroid_name", "Lemuroid Plugins")
         }
         getByName("debug") {
-            versionNameSuffix = "-DEBUG"
-            resValue("string", "lemuroid_name", "Lemuroid Walker")
+            versionNameSuffix = "-debug"
+            resValue("string", "lemuroid_name", "Lemuroid Plugins")
         }
     }
 
@@ -120,6 +110,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":plugin-api"))
     testImplementation("junit:junit:4.13.2")
     implementation(project(":retrograde-util"))
     implementation(project(":retrograde-app-shared"))

@@ -16,7 +16,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.game.GameActivity
 import com.swordfish.lemuroid.app.mobile.feature.game.GameService
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.app.mobile.feature.walker.WalkStore
+import com.swordfish.lemuroid.app.mobile.feature.plugins.PluginAccess
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.ImmersiveActivity
@@ -96,9 +96,9 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         setUpExceptionsHandler()
         GameService.startService(applicationContext, intent)
         game = intent.getSerializableExtra(EXTRA_GAME) as Game
-        // A walk may have started between the launcher check and acquiring the process lock.
-        if (WalkStore.reserved(this, game)) {
-            displayToast(R.string.walker_game_reserved)
+        // A plugin may have reserved the save between the launcher check and acquiring the process lock.
+        if (PluginAccess.reserved(this, game)) {
+            displayToast(R.string.plugin_game_reserved)
             finish()
             return
         }

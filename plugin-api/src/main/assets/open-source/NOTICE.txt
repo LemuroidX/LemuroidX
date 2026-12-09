@@ -1,0 +1,25 @@
+Lemuroid Plugins, Gen 1 Walker and Game Details
+Independent modifications by John VonDrashek, 9 December 2026.
+
+The emulator is adapted from Lemuroid by Filippo Scognamiglio and the Lemuroid contributors, including code by the Retrograde Project. This fork adds a game-specific plugin browser, signed catalog support, a permission-checked save bridge, the Walker companion and a plugin SDK with an example activity. Original source notices are retained. These programs are distributed under GNU GPL version 3, without warranty. See GPL-3.0.txt. Files offering a choice of later GPL versions retain that option.
+
+Source for this release and build instructions
+https://github.com/JohnVonDrashek/Lemuroid/tree/plugins-v2
+Upstream emulator
+https://github.com/Swordfish90/Lemuroid
+
+The host links LibretroDroid 0.14.0 under GPLv3. Its library source and build scripts are available at
+https://github.com/Swordfish90/LibretroDroid/tree/8835c3098514390a271e36983957f7bb5f40abf1
+The exact native dependencies for that revision are
+https://github.com/google/oboe/tree/b15f5e39c01a7ada306d959e5129620b145fb8b4
+https://github.com/libretro/libretro-common/tree/b0c348ea5543c4d7fb0bc479258aa6988b20c0c9
+The libretro API header is credited in libretro-header-MIT.txt.
+
+The host includes the unchanged libretro-db.sqlite metadata file from upstream Lemuroid. Credit to the Libretro database contributors and the original data providers. The Libretro database is licensed under CC BY-SA 4.0. See CC-BY-SA-4.0.txt and the original project for source credits.
+https://github.com/libretro/libretro-database
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The dependency inventory identifies modules resolved for the release builds and their publisher license metadata. See runtime-dependencies.tsv. AndroidX, Kotlin, Compose, Google Oboe, PadKit, Guava and other Apache-licensed projects retain their original notices. See Apache-2.0.txt. Compose Settings and Checker Framework annotation licenses are included separately. Reactive Streams is offered under CC0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+This independent project is unaffiliated with the makers of the games or the upstream emulator. Game names are used to identify compatibility. Games and saves are supplied by the player. The free dynamic host downloads emulator cores separately. Those projects have their own licenses.

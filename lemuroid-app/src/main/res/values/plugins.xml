@@ -1,0 +1,4 @@
+<resources>
+    <string name="plugin_game_reserved">A plugin is using this save. Long-press the game and open Plugins to finish or release it.</string>
+    <string name="plugins_title">Plugins</string>
+</resources>
