@@ -34,6 +34,16 @@ class StatesManager(private val directoriesManager: DirectoriesManager) {
         setSaveState(getSlotSaveFileName(game, index), coreID.coreName, saveState)
     }
 
+    /** Preserve the old resume point, but do not let it overwrite a newly imported battery save. */
+    fun retireAutoSave(game: Game, coreID: CoreID) {
+        val state = getStateFile(getAutoSaveFileName(game), coreID.coreName)
+        if (state.exists()) {
+            check(state.renameTo(File(state.parentFile, "${state.name}.before-walk"))) {
+                "Could not archive the old resume point. Save unchanged."
+            }
+        }
+    }
+
     suspend fun getAutoSaveInfo(
         game: Game,
         coreID: CoreID,
