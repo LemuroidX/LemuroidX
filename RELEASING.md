@@ -1,21 +1,19 @@
 # Android release guide
 
-The [LemuroidX 3 source](https://github.com/JohnVonDrashek/LemuroidX/tree/lemuroidx-v3) builds the released host. The [previous release](https://github.com/JohnVonDrashek/LemuroidX/releases/tag/plugins-v2) provides the unchanged 1.1 plugin APKs. Use the Gradle wrapper, JDK 17, SDK 35 and Build Tools 34.0.0. See [README](README.md) for the build command. The release uses dynamic cores. The emulator downloads selected cores separately from the upstream project.
+The [LemuroidX 3 source](https://github.com/JohnVonDrashek/LemuroidX/tree/lemuroidx-v3) builds the released host. The [Gen 1 Walker repository](https://github.com/JohnVonDrashek/Gen1-Walker) now handles [Walker builds and releases](https://github.com/JohnVonDrashek/Gen1-Walker/blob/main/RELEASING.md) independently. Use the Gradle wrapper, JDK 17, SDK 35 and Build Tools 34.0.0. See [README](README.md) for the build command. The release uses dynamic cores. The emulator downloads selected cores separately from the upstream project.
 
 ## Build and sign
 
-Build the plugin modules first. The unsigned files are under each module's build/outputs/apk/release directory. Keep every keystore and catalog private key outside the repository. The following example assumes the Android build tools are on PATH and the keystore already exists.
+To release the Game Details sample, build the plugin-starter module. Keep every keystore and catalog private key outside the repository. The following example assumes the Android build tools are on PATH and the keystore already exists.
 
 ```sh
-./gradlew :walker-plugin:assembleRelease :plugin-starter:assembleRelease :walker-plugin:testDebugUnitTest --no-configuration-cache
-apksigner sign --ks ../plugins.p12 --out Walker.apk walker-plugin/build/outputs/apk/release/walker-plugin-release-unsigned.apk
+./gradlew :plugin-starter:assembleRelease --no-configuration-cache
 apksigner sign --ks ../plugins.p12 --out Details.apk plugin-starter/build/outputs/apk/release/plugin-starter-release-unsigned.apk
-apksigner verify --verbose --print-certs Walker.apk
 apksigner verify --verbose --print-certs Details.apk
-shasum -a 256 Walker.apk Details.apk
+shasum -a 256 Details.apk
 ```
 
-Host the signed APKs at versioned HTTPS URLs. In a separate copy of the [catalog](https://github.com/JohnVonDrashek/LemuroidX-Plugins), edit index.json. Match the package, version code, permissions, APK SHA-256 and signing certificate SHA-256. Increase the index revision. Sign it using the catalog project's sign-index.py utility.
+Host the signed APK at a versioned HTTPS URL. In a separate copy of the [catalog](https://github.com/JohnVonDrashek/LemuroidX-Plugins), edit index.json. Match the package, version code, permissions, APK SHA-256 and signing certificate SHA-256. Increase the index revision. Sign it using the catalog project's sign-index.py utility.
 
 For a new default source, change the URL and pinned public-key fingerprint in [Catalog.kt](lemuroid-app/src/main/java/com/swordfish/lemuroid/app/mobile/feature/plugins/Catalog.kt) and put the matching signed catalog.json under lemuroid-app/src/main/assets/plugins. For an additional source, use the in-app source manager. Refreshing the catalog only sends a request for the static index.
 

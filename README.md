@@ -2,7 +2,7 @@
 
 LemuroidX is a fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid) for Android that adds support for per-game plugins. Long-press a game to see which plugins work with it. You decide what to install and which plugins can read the game or update its save.
 
-**[Download LemuroidX for Android](https://github.com/JohnVonDrashek/LemuroidX/releases/download/lemuroidx-v3/LemuroidX-3.apk)** · [All APKs and source](https://github.com/JohnVonDrashek/LemuroidX/releases/tag/lemuroidx-v3) · [Build a plugin](https://github.com/JohnVonDrashek/LemuroidX-Plugins)
+**[Download LemuroidX for Android](https://github.com/JohnVonDrashek/LemuroidX/releases/download/lemuroidx-v3/LemuroidX-3.apk)** · [Emulator release](https://github.com/JohnVonDrashek/LemuroidX/releases/tag/lemuroidx-v3) · [Build a plugin](https://github.com/JohnVonDrashek/LemuroidX-Plugins)
 
 LemuroidX is the new name for Lemuroid Plugins. Install the APK over the previous preview to keep your saves and installed plugins.
 
@@ -21,7 +21,7 @@ This is a preview. Export your in-game save before testing it. The package ID is
 | Plugin | Works with | Access |
 | --- | --- | --- |
 | Game Details | Any readable game | Game title, system, save filename and SHA-256 fingerprint |
-| [Gen 1 Walker](walker-plugin/README.md) | Uncompressed English Pokémon Blue, US/Europe revision matching the catalog | Selected ROM, battery save and Android step counter |
+| [Gen 1 Walker](https://github.com/JohnVonDrashek/Gen1-Walker) | Uncompressed English Pokémon Blue, US/Europe revision matching the catalog | Selected ROM, battery save and Android step counter |
 
 ## How plugin access works
 
@@ -31,7 +31,7 @@ Only install plugins from publishers you trust. Each is an Android application w
 
 ## Source and licensing
 
-Modified by John VonDrashek on 9 December 2026. This fork adds per-game plugins, a signed catalog browser, scoped save access and an Android SDK. This repo also includes the source for the plugins listed above. The emulator and these additions are available under [GNU GPL v3](COPYING), without warranty. Individual files retain their original copyright notices and license options. See the [third-party notices](plugin-api/src/main/assets/open-source/NOTICE.txt) and [release dependency list](plugin-api/src/main/assets/open-source/runtime-dependencies.tsv).
+Modified by John VonDrashek on 9 December 2026. This fork adds per-game plugins, a signed catalog browser, scoped save access and an Android SDK. This repo includes [Game Details](plugin-starter) as a sample plugin. Other plugins can have their own repositories and release schedules. The emulator and these additions are available under [GNU GPL v3](COPYING), without warranty. Individual files retain their original copyright notices and license options. See the [third-party notices](plugin-api/src/main/assets/open-source/NOTICE.txt) and [release dependency list](plugin-api/src/main/assets/open-source/runtime-dependencies.tsv).
 
 This project is independent of the upstream emulator and game publishers. Names of games identify compatibility. Trademarks and game artwork belong to their respective owners.
 
@@ -40,10 +40,10 @@ This project is independent of the upstream emulator and game publishers. Names 
 Use JDK 17, Android SDK Platform 35 and Android SDK Build Tools 34.0.0. Set ANDROID_HOME to the SDK directory. From the extracted source directory, run
 
 ```sh
-./gradlew :lemuroid-app:assembleFreeDynamicRelease :walker-plugin:assembleRelease :plugin-starter:assembleRelease :walker-plugin:testDebugUnitTest --no-configuration-cache
+./gradlew :lemuroid-app:assembleFreeDynamicRelease :plugin-starter:assembleRelease --no-configuration-cache
 ```
 
-The free dynamic build does not require the emulator core submodule. Release APKs are unsigned. Use your own signing keys for your own builds. The optional cartridge tests run when WALKER_BLUE_ROM points to a supported local game file. Release signing keys stay outside the source tree. See [the release guide](RELEASING.md) for source locations, signing and catalog verification.
+The free dynamic build does not require the emulator core submodule. Release APKs are unsigned. Use your own signing keys for your own builds. Release signing keys stay outside the source tree. See [the release guide](RELEASING.md) for source locations, signing and catalog verification.
 
 ## How the API works
 
