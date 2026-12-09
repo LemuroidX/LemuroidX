@@ -4,18 +4,7 @@ The [LemuroidX 3 source](https://github.com/JohnVonDrashek/LemuroidX/tree/lemuro
 
 ## Build and sign
 
-To release the Game Details sample, build the plugin-starter module. Keep every keystore and catalog private key outside the repository. The following example assumes the Android build tools are on PATH and the keystore already exists.
-
-```sh
-./gradlew :plugin-starter:assembleRelease --no-configuration-cache
-apksigner sign --ks ../plugins.p12 --out Details.apk plugin-starter/build/outputs/apk/release/plugin-starter-release-unsigned.apk
-apksigner verify --verbose --print-certs Details.apk
-shasum -a 256 Details.apk
-```
-
-Host the signed APK at a versioned HTTPS URL. In a separate copy of the [catalog](https://github.com/JohnVonDrashek/LemuroidX-Plugins), edit index.json. Match the package, version code, permissions, APK SHA-256 and signing certificate SHA-256. Increase the index revision. Sign it using the catalog project's sign-index.py utility.
-
-For a new default source, change the URL and pinned public-key fingerprint in [Catalog.kt](lemuroid-app/src/main/java/com/swordfish/lemuroid/app/mobile/feature/plugins/Catalog.kt) and put the matching signed catalog.json under lemuroid-app/src/main/assets/plugins. For an additional source, use the in-app source manager. Refreshing the catalog only sends a request for the static index.
+Keep the signing key outside the repository. The commands below assume the Android build tools are on PATH and the host keystore already exists.
 
 ```sh
 ./gradlew :lemuroid-app:assembleFreeDynamicRelease --no-configuration-cache
@@ -24,6 +13,12 @@ apksigner verify --verbose --print-certs Host.apk
 ```
 
 For an existing publication, preserve its package IDs and signing identities. The host retains the Android signing lineage introduced in the previous release. Independent builds use their own keys and cannot replace the published app in place. Change the host ID and GameLink.HOST together if you distribute a separate fork, and update the SDK's package visibility declaration.
+
+## Plugin catalog
+
+The [Game Details example and its release instructions](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-starter) live in LemuroidX-Plugins. Publishing a plugin update only requires updating the signed catalog after the APK is available. When preparing a host release, copy the current verified catalog into the bundled assets for offline use.
+
+For a new default source, change the URL and pinned public-key fingerprint in [Catalog.kt](lemuroid-app/src/main/java/com/swordfish/lemuroid/app/mobile/feature/plugins/Catalog.kt) and put the matching signed catalog.json under lemuroid-app/src/main/assets/plugins. For an additional source, use the in-app source manager. Refreshing the catalog only sends a request for the static index.
 
 ## Corresponding source
 
