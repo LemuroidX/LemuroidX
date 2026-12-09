@@ -34,7 +34,7 @@ allprojects {
             forRepository {
                 ivy {
                     name = "LemuroidXPlugins"
-                    url = uri("https://github.com/JohnVonDrashek/LemuroidX-Plugins/releases/download")
+                    url = uri("https://github.com/LemuroidX/LemuroidX-Plugins/releases/download")
                     patternLayout { artifact("[artifact]-[revision]/[artifact]-[revision](-[classifier]).[ext]") }
                     metadataSources { artifact() }
                 }

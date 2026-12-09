@@ -130,7 +130,7 @@ internal data class CatalogResult(val plugins: List<Plugin>, val warning: String
 
 internal object Catalog {
     val primary = Source(
-        "https://raw.githubusercontent.com/JohnVonDrashek/LemuroidX-Plugins/main/catalog.json",
+        "https://raw.githubusercontent.com/LemuroidX/LemuroidX-Plugins/main/catalog.json",
         "b2cb1be1a42a19ef6c9a1c3e0ab96454129b507f4079b16244ed97a37241c391",
     )
     private fun prefs(c: Context) = c.getSharedPreferences("plugin-sources", Context.MODE_PRIVATE)

@@ -2,7 +2,7 @@
 
 LemuroidX is a fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid) for Android that adds support for per-game plugins. Long-press a game to see which plugins work with it. You decide what to install and which plugins can read the game or update its save.
 
-**[Download LemuroidX for Android](https://github.com/JohnVonDrashek/LemuroidX/releases/download/lemuroidx-v3/LemuroidX-3.apk)** · [Emulator release](https://github.com/JohnVonDrashek/LemuroidX/releases/tag/lemuroidx-v3) · [Build a plugin](https://github.com/JohnVonDrashek/LemuroidX-Plugins)
+**[Download LemuroidX for Android](https://github.com/LemuroidX/LemuroidX/releases/download/lemuroidx-v3/LemuroidX-3.apk)** · [Emulator release](https://github.com/LemuroidX/LemuroidX/releases/tag/lemuroidx-v3) · [Build a plugin](https://github.com/LemuroidX/LemuroidX-Plugins)
 
 LemuroidX is the new name for Lemuroid Plugins. Install the APK over the previous preview to keep your saves and installed plugins.
 
@@ -20,8 +20,8 @@ This is a preview. Export your in-game save before testing it. The package ID is
 
 | Plugin | Works with | Access |
 | --- | --- | --- |
-| [Game Details](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-starter) | Any readable game | Game title, system, save filename and SHA-256 fingerprint |
-| [Gen 1 Walker](https://github.com/JohnVonDrashek/Gen1-Walker) | Uncompressed English Pokémon Blue, US/Europe revision matching the catalog | Selected ROM, battery save and Android step counter |
+| [Game Details](https://github.com/LemuroidX/LemuroidX-Plugins/tree/main/plugin-starter) | Any readable game | Game title, system, save filename and SHA-256 fingerprint |
+| [Gen 1 Walker](https://github.com/LemuroidX/Gen1-Walker) | Uncompressed English Pokémon Blue, US/Europe revision matching the catalog | Selected ROM, battery save and Android step counter |
 
 ## How plugin access works
 
@@ -47,4 +47,4 @@ The free dynamic build does not require the emulator core submodule. Release APK
 
 ## How the API works
 
-Gradle downloads the version of GameLink pinned in [the app build file](lemuroid-app/build.gradle.kts). The [GameLink SDK](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-api) exposes a scoped game link to a separate Android activity. A plugin can request metadata, read a game snapshot or propose a save replacement, depending on the access you grant it. See [Game Details](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-starter) in LemuroidX-Plugins for a working example. The host checks the caller and current save, backs up the previous file and archives the automatic resume point before replacing the file. The [catalog repository](https://github.com/JohnVonDrashek/LemuroidX-Plugins) shows how to sign and add a separate source.
+Gradle downloads the version of GameLink pinned in [the app build file](lemuroid-app/build.gradle.kts). The [GameLink SDK](https://github.com/LemuroidX/LemuroidX-Plugins/tree/main/plugin-api) exposes a scoped game link to a separate Android activity. A plugin can request metadata, read a game snapshot or propose a save replacement, depending on the access you grant it. See [Game Details](https://github.com/LemuroidX/LemuroidX-Plugins/tree/main/plugin-starter) in LemuroidX-Plugins for a working example. The host checks the caller and current save, backs up the previous file and archives the automatic resume point before replacing the file. The [catalog repository](https://github.com/LemuroidX/LemuroidX-Plugins) shows how to sign and add a separate source.

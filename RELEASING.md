@@ -1,6 +1,6 @@
 # Android release guide
 
-The [LemuroidX 3 source](https://github.com/JohnVonDrashek/LemuroidX/tree/lemuroidx-v3) builds the released host. The [Gen 1 Walker repository](https://github.com/JohnVonDrashek/Gen1-Walker) now handles [Walker builds and releases](https://github.com/JohnVonDrashek/Gen1-Walker/blob/main/RELEASING.md) independently. Use the Gradle wrapper, JDK 17, SDK 35 and Build Tools 34.0.0. See [README](README.md) for the build command. The release uses dynamic cores. The emulator downloads selected cores separately from the upstream project.
+The [LemuroidX 3 source](https://github.com/LemuroidX/LemuroidX/tree/lemuroidx-v3) builds the released host. The [Gen 1 Walker repository](https://github.com/LemuroidX/Gen1-Walker) now handles [Walker builds and releases](https://github.com/LemuroidX/Gen1-Walker/blob/main/RELEASING.md) independently. Use the Gradle wrapper, JDK 17, SDK 35 and Build Tools 34.0.0. See [README](README.md) for the build command. The release uses dynamic cores. The emulator downloads selected cores separately from the upstream project.
 
 ## Build and sign
 
@@ -12,17 +12,17 @@ apksigner sign --ks ../host.p12 --out Host.apk lemuroid-app/build/outputs/apk/fr
 apksigner verify --verbose --print-certs Host.apk
 ```
 
-For an existing publication, preserve its package IDs and signing identities. The host retains the Android signing lineage introduced in the previous release. Independent builds use their own keys and cannot replace the published app in place. If you distribute a separate fork with a new host ID, update GameLink.HOST and the package visibility declaration in your own build of the [shared library](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-api).
+For an existing publication, preserve its package IDs and signing identities. The host retains the Android signing lineage introduced in the previous release. Independent builds use their own keys and cannot replace the published app in place. If you distribute a separate fork with a new host ID, update GameLink.HOST and the package visibility declaration in your own build of the [shared library](https://github.com/LemuroidX/LemuroidX-Plugins/tree/main/plugin-api).
 
 ## Plugin catalog
 
-The [Game Details example and its release instructions](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-starter) live in LemuroidX-Plugins. Publishing a plugin update only requires updating the signed catalog after the APK is available. When preparing a host release, copy the current verified catalog into the bundled assets for offline use.
+The [Game Details example and its release instructions](https://github.com/LemuroidX/LemuroidX-Plugins/tree/main/plugin-starter) live in LemuroidX-Plugins. Publishing a plugin update only requires updating the signed catalog after the APK is available. When preparing a host release, copy the current verified catalog into the bundled assets for offline use.
 
 For a new default source, change the URL and pinned public-key fingerprint in [Catalog.kt](lemuroid-app/src/main/java/com/swordfish/lemuroid/app/mobile/feature/plugins/Catalog.kt) and put the matching signed catalog.json under lemuroid-app/src/main/assets/plugins. For an additional source, use the in-app source manager. Refreshing the catalog only sends a request for the static index.
 
 ## Corresponding source
 
-The app code, manifests, resources, build logic and Gradle wrapper are in this source tree. For the GameLink version in [the app build file](lemuroid-app/build.gradle.kts), use the matching [library release](https://github.com/JohnVonDrashek/LemuroidX-Plugins/releases) and its tagged source. The release also provides a source ZIP. The [dependency inventory](lemuroid-app/src/main/assets/open-source/runtime-dependencies.tsv) identifies the exact runtime modules. See [notices](lemuroid-app/src/main/assets/open-source/NOTICE.txt) for the metadata license and native dependencies.
+The app code, manifests, resources, build logic and Gradle wrapper are in this source tree. For the GameLink version in [the app build file](lemuroid-app/build.gradle.kts), use the matching [library release](https://github.com/LemuroidX/LemuroidX-Plugins/releases) and its tagged source. The release also provides a source ZIP. The [dependency inventory](lemuroid-app/src/main/assets/open-source/runtime-dependencies.tsv) identifies the exact runtime modules. See [notices](lemuroid-app/src/main/assets/open-source/NOTICE.txt) for the metadata license and native dependencies.
 
 The included native emulator bridge comes from [LibretroDroid 0.14.0](https://github.com/Swordfish90/LibretroDroid/tree/8835c3098514390a271e36983957f7bb5f40abf1). To retrieve that exact revision with its pinned libretro-common and Oboe submodules, run
 
