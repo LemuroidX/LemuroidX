@@ -1,6 +1,6 @@
 # Android release guide
 
-This source builds the LemuroidX host and both Android companion apps. The [previous release](https://github.com/JohnVonDrashek/Lemuroid/releases/tag/plugins-v2) provides the unchanged 1.1 plugin APKs. Use the Gradle wrapper, JDK 17, SDK 35 and Build Tools 34.0.0. See [README](README.md) for the build command. The release uses dynamic cores. The emulator downloads selected cores separately from the upstream project.
+The [LemuroidX 3 source](https://github.com/JohnVonDrashek/LemuroidX/tree/lemuroidx-v3) builds the released host. The [previous release](https://github.com/JohnVonDrashek/LemuroidX/releases/tag/plugins-v2) provides the unchanged 1.1 plugin APKs. Use the Gradle wrapper, JDK 17, SDK 35 and Build Tools 34.0.0. See [README](README.md) for the build command. The release uses dynamic cores. The emulator downloads selected cores separately from the upstream project.
 
 ## Build and sign
 

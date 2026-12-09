@@ -2,7 +2,9 @@
 
 LemuroidX is an independent Android emulator based on [Lemuroid](https://github.com/Swordfish90/Lemuroid). Long-press a game to find companion apps that work with your exact game file. Install them through Android and decide which ones may read the game or update its save.
 
-**LemuroidX** is the new name for Lemuroid Plugins. Install `LemuroidX-3.apk` over the previous preview to keep your saves and installed plugins. The [plugin catalog and developer starter](https://github.com/JohnVonDrashek/lemuroid-plugins) still use the same address.
+**[Download LemuroidX for Android](https://github.com/JohnVonDrashek/LemuroidX/releases/download/lemuroidx-v3/LemuroidX-3.apk)** · [All APKs and source](https://github.com/JohnVonDrashek/LemuroidX/releases/tag/lemuroidx-v3) · [Build a plugin](https://github.com/JohnVonDrashek/lemuroid-plugins)
+
+LemuroidX is the new name for Lemuroid Plugins. Install the APK over the previous preview to keep your saves and installed plugins.
 
 This is a preview. Export your in-game save before testing it. If you are upgrading an earlier Walker build, finish your current walk first. The package ID is `io.github.johnvondrashek.lemuroid.walker`. The original F-Droid installation keeps its own saves.
 

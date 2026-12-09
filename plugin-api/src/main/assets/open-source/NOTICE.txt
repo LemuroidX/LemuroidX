@@ -6,7 +6,7 @@ The emulator is adapted from Lemuroid by Filippo Scognamiglio and the Lemuroid c
 The LemuroidX host source and build instructions are in LemuroidX-3-source.zip alongside the APK.
 
 Source for the Gen 1 Walker 1.1 and Game Details 1.1 releases
-https://github.com/JohnVonDrashek/Lemuroid/tree/plugins-v2
+https://github.com/JohnVonDrashek/LemuroidX/tree/plugins-v2
 Upstream emulator
 https://github.com/Swordfish90/Lemuroid
 
