@@ -2,7 +2,7 @@
 
 LemuroidX is an independent Android emulator based on [Lemuroid](https://github.com/Swordfish90/Lemuroid). Long-press a game to find companion apps that work with your exact game file. Install them through Android and decide which ones may read the game or update its save.
 
-**[Download LemuroidX for Android](https://github.com/JohnVonDrashek/LemuroidX/releases/download/lemuroidx-v3/LemuroidX-3.apk)** · [All APKs and source](https://github.com/JohnVonDrashek/LemuroidX/releases/tag/lemuroidx-v3) · [Build a plugin](https://github.com/JohnVonDrashek/lemuroid-plugins)
+**[Download LemuroidX for Android](https://github.com/JohnVonDrashek/LemuroidX/releases/download/lemuroidx-v3/LemuroidX-3.apk)** · [All APKs and source](https://github.com/JohnVonDrashek/LemuroidX/releases/tag/lemuroidx-v3) · [Build a plugin](https://github.com/JohnVonDrashek/LemuroidX-Plugins)
 
 LemuroidX is the new name for Lemuroid Plugins. Install the APK over the previous preview to keep your saves and installed plugins.
 
@@ -43,7 +43,7 @@ The free dynamic build does not require the emulator core submodule. Release APK
 
 ## How the API works
 
-The [SDK](plugin-api/src/main/java/io/github/lemuroid/plugins/GameLink.kt) exposes a scoped game link to a separate Android activity. The [starter](plugin-starter) reads metadata. [Walker](walker-plugin) also reads a game snapshot and can propose a save replacement. The host checks the caller and current save, backs up the previous file and archives the automatic resume point before replacing the file. The [catalog repository](https://github.com/JohnVonDrashek/lemuroid-plugins) shows how to sign and add a separate source.
+The [SDK](plugin-api/src/main/java/io/github/lemuroid/plugins/GameLink.kt) exposes a scoped game link to a separate Android activity. The [starter](plugin-starter) reads metadata. [Walker](walker-plugin) also reads a game snapshot and can propose a save replacement. The host checks the caller and current save, backs up the previous file and archives the automatic resume point before replacing the file. The [catalog repository](https://github.com/JohnVonDrashek/LemuroidX-Plugins) shows how to sign and add a separate source.
 
 ## Walking rules
 

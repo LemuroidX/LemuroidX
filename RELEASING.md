@@ -15,7 +15,7 @@ apksigner verify --verbose --print-certs Details.apk
 shasum -a 256 Walker.apk Details.apk
 ```
 
-Host the signed APKs at versioned HTTPS URLs. In a separate copy of the [catalog](https://github.com/JohnVonDrashek/lemuroid-plugins), edit index.json. Match the package, version code, permissions, APK SHA-256 and signing certificate SHA-256. Increase the index revision. Sign it using the catalog project's sign-index.py utility.
+Host the signed APKs at versioned HTTPS URLs. In a separate copy of the [catalog](https://github.com/JohnVonDrashek/LemuroidX-Plugins), edit index.json. Match the package, version code, permissions, APK SHA-256 and signing certificate SHA-256. Increase the index revision. Sign it using the catalog project's sign-index.py utility.
 
 For a new default source, change the URL and pinned public-key fingerprint in [Catalog.kt](lemuroid-app/src/main/java/com/swordfish/lemuroid/app/mobile/feature/plugins/Catalog.kt) and put the matching signed catalog.json under lemuroid-app/src/main/assets/plugins. For an additional source, use the in-app source manager. Refreshing the catalog only sends a request for the static index.
 
