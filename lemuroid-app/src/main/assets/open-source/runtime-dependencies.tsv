@@ -187,6 +187,7 @@ io.coil-kt:coil:2.6.0	Apache-2.0	lemuroid-app
 io.coil-kt:coil-base:2.6.0	Apache-2.0	lemuroid-app
 io.coil-kt:coil-compose:2.6.0	Apache-2.0	lemuroid-app
 io.coil-kt:coil-compose-base:2.6.0	Apache-2.0	lemuroid-app
+io.github.johnvondrashek.lemuroidx:plugin-api:1.0.0	GPL-3.0	lemuroid-app
 io.github.swordfish90:padkit:1.0.0-beta1	Apache-2.0	lemuroid-app
 io.github.swordfish90:padkit-android:1.0.0-beta1	Apache-2.0	lemuroid-app
 javax.inject:javax.inject:1	Apache-2.0	lemuroid-app

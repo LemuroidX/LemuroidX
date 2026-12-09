@@ -31,7 +31,7 @@ Only install plugins from publishers you trust. Each is an Android application w
 
 ## Source and licensing
 
-Modified by John VonDrashek on 9 December 2026. This fork adds per-game plugins, a signed catalog browser, scoped save access and an Android SDK. The emulator and these additions are available under [GNU GPL v3](COPYING), without warranty. Individual files retain their original copyright notices and license options. See the [third-party notices](plugin-api/src/main/assets/open-source/NOTICE.txt) and [release dependency list](plugin-api/src/main/assets/open-source/runtime-dependencies.tsv).
+Modified by John VonDrashek on 9 December 2026. This fork adds per-game plugins, a signed catalog browser, scoped save access and an Android SDK. The emulator and these additions are available under [GNU GPL v3](COPYING), without warranty. Individual files retain their original copyright notices and license options. See the [third-party notices](lemuroid-app/src/main/assets/open-source/NOTICE.txt) and [release dependency list](lemuroid-app/src/main/assets/open-source/runtime-dependencies.tsv).
 
 This project is independent of the upstream emulator and game publishers. Names of games identify compatibility. Trademarks and game artwork belong to their respective owners.
 
@@ -47,4 +47,4 @@ The free dynamic build does not require the emulator core submodule. Release APK
 
 ## How the API works
 
-The [SDK](plugin-api/src/main/java/io/github/lemuroid/plugins/GameLink.kt) exposes a scoped game link to a separate Android activity. A plugin can request metadata, read a game snapshot or propose a save replacement, depending on the access you grant it. See [Game Details](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-starter) in LemuroidX-Plugins for a working example. The host checks the caller and current save, backs up the previous file and archives the automatic resume point before replacing the file. The [catalog repository](https://github.com/JohnVonDrashek/LemuroidX-Plugins) shows how to sign and add a separate source.
+Gradle downloads the version of GameLink pinned in [the app build file](lemuroid-app/build.gradle.kts). The [GameLink SDK](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-api) exposes a scoped game link to a separate Android activity. A plugin can request metadata, read a game snapshot or propose a save replacement, depending on the access you grant it. See [Game Details](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-starter) in LemuroidX-Plugins for a working example. The host checks the caller and current save, backs up the previous file and archives the automatic resume point before replacing the file. The [catalog repository](https://github.com/JohnVonDrashek/LemuroidX-Plugins) shows how to sign and add a separate source.

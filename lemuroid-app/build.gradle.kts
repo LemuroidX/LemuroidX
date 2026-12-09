@@ -110,7 +110,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":plugin-api"))
+    implementation("io.github.johnvondrashek.lemuroidx:plugin-api:1.0.0@aar")
     testImplementation("junit:junit:4.13.2")
     implementation(project(":retrograde-util"))
     implementation(project(":retrograde-app-shared"))

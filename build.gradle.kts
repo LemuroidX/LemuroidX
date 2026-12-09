@@ -30,6 +30,17 @@ allprojects {
         google()
         mavenCentral()
         maven { setUrl("https://jitpack.io") }
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    name = "LemuroidXPlugins"
+                    url = uri("https://github.com/JohnVonDrashek/LemuroidX-Plugins/releases/download")
+                    patternLayout { artifact("[artifact]-[revision]/[artifact]-[revision](-[classifier]).[ext]") }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeModule("io.github.johnvondrashek.lemuroidx", "plugin-api") }
+        }
     }
 
     configurations.all {

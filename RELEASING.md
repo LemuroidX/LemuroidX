@@ -12,7 +12,7 @@ apksigner sign --ks ../host.p12 --out Host.apk lemuroid-app/build/outputs/apk/fr
 apksigner verify --verbose --print-certs Host.apk
 ```
 
-For an existing publication, preserve its package IDs and signing identities. The host retains the Android signing lineage introduced in the previous release. Independent builds use their own keys and cannot replace the published app in place. Change the host ID and GameLink.HOST together if you distribute a separate fork, and update the SDK's package visibility declaration.
+For an existing publication, preserve its package IDs and signing identities. The host retains the Android signing lineage introduced in the previous release. Independent builds use their own keys and cannot replace the published app in place. If you distribute a separate fork with a new host ID, update GameLink.HOST and the package visibility declaration in your own build of the [shared library](https://github.com/JohnVonDrashek/LemuroidX-Plugins/tree/main/plugin-api).
 
 ## Plugin catalog
 
@@ -22,7 +22,7 @@ For a new default source, change the URL and pinned public-key fingerprint in [C
 
 ## Corresponding source
 
-The app code, manifests, resources, build logic and Gradle wrapper are in this source tree. The release also provides a source ZIP. The [dependency inventory](plugin-api/src/main/assets/open-source/runtime-dependencies.tsv) identifies the exact runtime modules. See [notices](plugin-api/src/main/assets/open-source/NOTICE.txt) for the metadata license and native dependencies.
+The app code, manifests, resources, build logic and Gradle wrapper are in this source tree. For the GameLink version in [the app build file](lemuroid-app/build.gradle.kts), use the matching [library release](https://github.com/JohnVonDrashek/LemuroidX-Plugins/releases) and its tagged source. The release also provides a source ZIP. The [dependency inventory](lemuroid-app/src/main/assets/open-source/runtime-dependencies.tsv) identifies the exact runtime modules. See [notices](lemuroid-app/src/main/assets/open-source/NOTICE.txt) for the metadata license and native dependencies.
 
 The included native emulator bridge comes from [LibretroDroid 0.14.0](https://github.com/Swordfish90/LibretroDroid/tree/8835c3098514390a271e36983957f7bb5f40abf1). To retrieve that exact revision with its pinned libretro-common and Oboe submodules, run
 
